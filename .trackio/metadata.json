@@ -15,25 +15,5 @@
   "title": "Repro - Attention Implements the Fisher Geometry of Exponential Families",
   "last_page": "conclusion",
   "local_dashboards": {},
-  "artifacts_bucket": "DineshAI/Mzdg78Zg7l-artifacts",
-  "local_path_artifacts": [
-    {
-      "path": "outputs/c1_attention_equals_bayes.csv",
-      "abs_path": "/home/dineshai/Drives/Code/AllCode/ReproduceICML/papers/icml26-repro-Mzdg78Zg7l-attention-fisher-geometry/outputs/c1_attention_equals_bayes.csv",
-      "size": 543,
-      "artifact_type": "dataset"
-    },
-    {
-      "path": "outputs/c2_loglinear_iff.csv",
-      "abs_path": "/home/dineshai/Drives/Code/AllCode/ReproduceICML/papers/icml26-repro-Mzdg78Zg7l-attention-fisher-geometry/outputs/c2_loglinear_iff.csv",
-      "size": 459,
-      "artifact_type": "dataset"
-    },
-    {
-      "path": "outputs/fisher_geometry_support.csv",
-      "abs_path": "/home/dineshai/Drives/Code/AllCode/ReproduceICML/papers/icml26-repro-Mzdg78Zg7l-attention-fisher-geometry/outputs/fisher_geometry_support.csv",
-      "size": 315,
-      "artifact_type": "dataset"
-    }
-  ]
+  "artifacts_bucket": "DineshAI/Mzdg78Zg7l-artifacts"
 }
