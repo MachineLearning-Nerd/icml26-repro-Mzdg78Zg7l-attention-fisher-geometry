@@ -1,0 +1,8 @@
+direction,family,max_residual,verified
+head=>loglinear,Bernoulli,1.7763568394002505e-15,True
+head=>loglinear,Poisson,8.881784197001252e-16,True
+head=>loglinear,Exponential,1.7763568394002505e-15,True
+head=>loglinear,GaussianKnownVar(s2=1),1.7763568394002505e-15,True
+head=>loglinear,GaussianKnownVar(s2=0.25),1.7763568394002505e-15,True
+loglinear=>head,(generic),1.1102230246251565e-16,True
+negative(non-log-linear unrepresentable),(control),1.0,True

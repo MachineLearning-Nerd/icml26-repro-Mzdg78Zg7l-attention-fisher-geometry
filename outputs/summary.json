@@ -1,0 +1,33 @@
+{
+  "paper": "Attention Implements the Fisher Geometry of Exponential Families (Mzdg78Zg7l)",
+  "claims": {
+    "C1_attention_implements_bayes": {
+      "claim": "C1 attention==Bayes (posterior + posterior means)",
+      "families": 7,
+      "verified": 7,
+      "worst_posterior_err": 8.881784197001252e-16,
+      "worst_posterior_mean_err": 1.3322676295501878e-15,
+      "all_machine_precision": true
+    },
+    "C2_loglinear_characterization": {
+      "claim": "C2 log-linear iff",
+      "rows": 7,
+      "verified": true,
+      "max_residual_head_is_loglinear": 1.7763568394002505e-15,
+      "max_residual_loglinear_is_head": 1.1102230246251565e-16,
+      "negative_control_nonloglinear_unrepresentable": true
+    }
+  },
+  "support": {
+    "fisher_geometry_identity": {
+      "support": "Bregman/Fisher identity (Legendre duality + likelihood-as-Bregman)",
+      "families_checked": 5,
+      "worst_err": 1.7763568394002505e-15,
+      "all_positive_fisher": true
+    }
+  },
+  "verdict": {
+    "C1_verified": true,
+    "C2_verified": true
+  }
+}

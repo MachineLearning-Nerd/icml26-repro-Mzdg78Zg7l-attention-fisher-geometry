@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "title": "Repro - Attention Implements the Fisher Geometry of Exponential Families",
+  "emoji": "🔭",
+  "space_id": "DineshAI/Mzdg78Zg7l",
+  "paper": {
+    "arxiv_id": "",
+    "openreview_id": "Mzdg78Zg7l"
+  },
+  "tags": [
+    "icml2026-repro",
+    "paper-Mzdg78Zg7l"
+  ],
+  "updated_at": "2026-07-17T04:56:04+00:00",
+  "root": {
+    "slug": "index",
+    "title": "Repro - Attention Implements the Fisher Geometry of Exponential Families",
+    "file": "pages/index.md",
+    "children": [
+      {
+        "slug": "claim-1-attention-implements-bayes",
+        "title": "Claim 1 — Attention implements Bayes",
+        "file": "pages/claim-1-attention-implements-bayes/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-2-log-linear-characterization",
+        "title": "Claim 2 — Log-linear characterization",
+        "file": "pages/claim-2-log-linear-characterization/page.md",
+        "children": []
+      },
+      {
+        "slug": "methods-environment",
+        "title": "Methods & environment",
+        "file": "pages/methods-environment/page.md",
+        "children": []
+      },
+      {
+        "slug": "negative-controls",
+        "title": "Negative controls",
+        "file": "pages/negative-controls/page.md",
+        "children": []
+      },
+      {
+        "slug": "conclusion",
+        "title": "Conclusion",
+        "file": "pages/conclusion/page.md",
+        "children": []
+      }
+    ]
+  },
+  "agent_view_tokens": 2404,
+  "revision": "1784264164402393595"
+}
