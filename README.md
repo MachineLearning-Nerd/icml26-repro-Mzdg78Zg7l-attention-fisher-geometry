@@ -1,87 +1,138 @@
-# Attention Implements the Fisher Geometry of Exponential Families — ICML 2026 Reproduction
+---
+title: "ICML 2026 Reproduction — Attention Implements the Fisher Geometry of Exponential Families"
+emoji: "🔭"
+colorFrom: indigo
+colorTo: purple
+sdk: static
+pinned: false
+tags:
+  - icml2026-repro
+  - attention
+  - exponential-families
+  - fisher-geometry
+---
 
-Reproduction of **Bodie Rubacher, "Attention Implements the Fisher Geometry of
-Exponential Families"** (ICML 2026, OpenReview
-[`Mzdg78Zg7l`](https://openreview.net/forum?id=Mzdg78Zg7l)).
+# icml26-attention-fisher-geometry
 
-The paper shows that, for finite latent symbols with **exponential-family
-observations**, a **single softmax-attention head** can implement the **Bayes
-posterior and posterior means exactly**, and that the posteriors representable
-by one head are **precisely the log-linear** exponential-family class. The
-likelihood is a **negative Bregman divergence** in mean/sufficient-statistic
-space — the Fisher/Riemannian geometry of the exponential family.
+Independent ICML 2026 reproduction and evidence audit for [*Attention
+Implements the Fisher Geometry of Exponential Families*](https://icml.cc/virtual/2026/poster/64496).
 
-> **Source note:** OpenReview (anti-bot challenge) and arxiv were unreachable
-> during reproduction; this is a clean-room implementation from the paper's
-> published claims + abstract using standard exponential-family background.
-> See [`docs/RECONSTRUCTION_NOTES.md`](docs/RECONSTRUCTION_NOTES.md). All
-> verification is objective (attention output vs an independently computed Bayes
-> posterior).
+The paper's primary public record is the [ICML 2026 paper page](https://icml.cc/virtual/2026/poster/64496)
+and its linked [OpenReview record](https://openreview.net/forum?id=Mzdg78Zg7l).
+The author is Bodie Rubacher. At this audit date, the OpenReview PDF is behind
+an anti-bot challenge and no arXiv identifier is recorded; this repository is
+therefore a clean-room implementation from the published abstract/claim
+description and standard exponential-family identities. It is not official
+paper code and does not imply author endorsement.
 
-## Claims reproduced
+## What the paper studies
 
-| # | Claim (paraphrased) | Status |
-|---|---|---|
-| **C1** | A single attention head (logits = log prior + log likelihood) implements the Bayes posterior and posterior means **exactly**. | ✅ Verified |
-| **C2** | Single-head posteriors are **precisely** the log-linear exponential-family class. | ✅ Verified |
+The paper asks when softmax attention can implement Bayesian reasoning for a
+finite latent class with exponential-family observations. Its abstract states
+that one head can implement the Bayes posterior and posterior means exactly,
+that single-head posteriors are precisely log-linear in the sufficient
+statistic, and that the likelihood admits a negative-Bregman/Fisher-geometry
+description. It also discusses a globally shared quadratic metric, a
+multi-head local-curvature atlas, and in-context estimation results.
 
-## Method
+This repository counts only the finite checks listed below. The later
+multi-head, in-context-estimation, and trained-ICE claims are explicitly
+`NOT REPRODUCED` here.
 
-The attention head sets **query = T(x)** (sufficient statistic), **key_z = η_z**
-(natural parameter), **bias_z = log π_z − A(η_z)**:
+## Evidence status
+
+| Track | Result | What is actually checked |
+| --- | --- | --- |
+| C1 — attention implements Bayes | **SUPPORTED — FINITE MACHINE-PRECISION CHECK** | Independent direct Bayes normalization and a single attention head agree for 7 exponential-family configurations; posterior-mean values agree too |
+| C2 — log-linear characterization | **SUPPORTED — FINITE ALGEBRAIC/NUMERICAL CHECK** | Head ⇒ log-linear is checked on 5 one-dimensional family instances; log-linear ⇒ head is checked generically; a quadratic posterior is rejected as a negative control |
+| Fisher/Bregman geometry | **SUPPORTING NUMERICAL EVIDENCE** | Legendre duality, likelihood-as-Bregman identity, and positive finite-difference Fisher curvature are checked for 5 one-dimensional families; this is not a separate scored paper claim |
+| Global shared quadratic metric iff dual potential is quadratic | **NOT REPRODUCED** | No proof checker or counterexample campaign is included |
+| Multi-head local-curvature atlas and head-count bounds | **NOT REPRODUCED** | No multi-head approximation or head-count experiment is included |
+| In-context plug-in consistency, stability, and converse | **NOT REPRODUCED** | No sequence-level estimation or excess-log-loss experiment is included |
+| Controlled Gaussian/Bernoulli/Poisson ICE diagnostics | **NOT REPRODUCED** | No trained attention model or ICE diagnostic is included |
+
+### Recorded finite results
+
+- **C1:** all 7 configurations verify. The worst posterior error is
+  `8.881784197001252e-16`; the worst posterior-mean error is
+  `1.3322676295501878e-15`.
+- **C2:** the largest head⇒log-linear residual is
+  `1.7763568394002505e-15`; the generic log-linear⇒head residual is
+  `1.1102230246251565e-16`; the quadratic non-log-linear control is rejected.
+- **Fisher/Bregman support:** 5 one-dimensional families pass with worst
+  recorded error `1.7763568394002505e-15` and positive scalar Fisher curvature.
+- **Tests:** the focused suite contains 26 tests and passes on the committed
+  evidence snapshot.
+
+Machine-precision values are floating-point measurements, not formal proofs of
+the paper's universal statements. Last-bit CSV values can vary with NumPy/SciPy
+versions; the tolerances, verdict flags, and independent production paths are
+the durable invariants.
+
+## How each claim is produced
+
+```text
+ICML abstract/claim description + standard identities
+  -> clean-room exponential-family implementations
+  -> independent Bayes and attention calculations
+  -> log-linear converse and quadratic negative control
+  -> Bregman/Fisher support checks
+  -> committed CSV/JSON evidence and release verifier
 ```
-logit_z = log π_z + ⟨η_z, T(x)⟩ − A(η_z) = log π_z + log p(x|η_z) − log h(x)
-```
-The base measure `h(x)` is class-independent → cancels in the softmax →
-`softmax(logit) = p(z|x)` exactly. With **value_z = μ_z = ∇A(η_z)** the head's
-output is `Σ_z p(z|x) μ_z = E[μ_Z | x]` (posterior means).
 
-* `repro/src/exponential_family.py` — 6 families (η, T, A, ∇A), independent
-  `exact_bayes_posterior`, the attention head.
-* `repro/src/loglinear.py` — C2 iff + negative control.
-* `repro/src/bregman.py` — Legendre conjugates, duality, likelihood-as-Bregman,
-  Fisher metric.
-* `repro/src/run_claims.py` — orchestrator → `outputs/`.
-* `repro/tests/test_attention_fisher.py` — 26 pytest tests.
+| Evidence | Producer | Persisted artifact |
+| --- | --- | --- |
+| C1 family definitions and attention construction | [`repro/src/exponential_family.py`](repro/src/exponential_family.py) — `ExponentialFamily`, `exact_bayes_posterior`, `attention_posterior`, `attention_value_output` | [`outputs/c1_attention_equals_bayes.csv`](outputs/c1_attention_equals_bayes.csv) and C1 section of [`outputs/summary.json`](outputs/summary.json) |
+| C1 orchestration | [`repro/src/run_claims.py`](repro/src/run_claims.py) — `family_suite()` and `claim1()` | 7 rows covering Bernoulli, Poisson, Exponential, two known-variance Gaussian settings, Gaussian mean/variance, and Categorical |
+| C2 head ⇒ log-linear | [`repro/src/loglinear.py`](repro/src/loglinear.py) — `is_loglinear_in_T()` | `head=>loglinear` rows in [`outputs/c2_loglinear_iff.csv`](outputs/c2_loglinear_iff.csv) |
+| C2 log-linear ⇒ head | [`repro/src/loglinear.py`](repro/src/loglinear.py) — `loglinear_to_head()` and `run_claims.py::claim2()` | `loglinear=>head` row in `outputs/c2_loglinear_iff.csv` |
+| C2 negative control | [`negative_nonloglinear_is_unrepresentable()`](repro/src/loglinear.py) | `negative(non-log-linear unrepresentable)` row in `outputs/c2_loglinear_iff.csv` |
+| Fisher/Bregman support | [`repro/src/bregman.py`](repro/src/bregman.py) and `run_claims.py::fisher_geometry_support()` | [`outputs/fisher_geometry_support.csv`](outputs/fisher_geometry_support.csv) |
+| Independent regression checks | [`repro/tests/test_attention_fisher.py`](repro/tests/test_attention_fisher.py) | 26 focused pytest tests |
+| Release integrity | [`verify_final.py`](verify_final.py) | Required files, summary thresholds, branch policy, canonical identity, and focused tests |
 
-## How to run
+## Reproduce
+
+Use Python 3.11+ and the pinned dependencies:
 
 ```bash
-uv venv --python 3.12 .venv && source .venv/bin/activate
-uv pip install numpy scipy pytest
-python -m pytest repro/tests/test_attention_fisher.py -q   # 26 tests, <1s
-python repro/src/run_claims.py                             # writes outputs/
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q repro/tests/test_attention_fisher.py
+python repro/src/run_claims.py
+python verify_final.py
 ```
 
-## Headline results (CPU)
+`run_claims.py` rewrites the three CSV files and `outputs/summary.json`. It is
+safe to rerun, but floating-point last bits may differ across environments.
+The suite uses no GPU, model download, external dataset, or official code.
 
-**C1 — attention == Bayes, machine precision (7 families).** The head's softmax
-posterior matches an independently normalized Bayes posterior to **worst
-8.9e-16**, and its value output matches `E[μ_Z|x]` to **1.3e-15**, across
-Bernoulli, Poisson, Exponential, Gaussian (known σ², two variances), Gaussian
-(mean & variance, 2-D sufficient statistic), and Categorical.
+## Repository layout
 
-**C2 — log-linear iff.** Head posteriors are affine in T(x) (log-odds fit
-residual **1.8e-15**); every log-linear posterior is realised by a head
-(**1.1e-16**); a quadratic-in-T posterior is correctly **rejected** (control).
+| Path | Purpose |
+| --- | --- |
+| `repro/src/exponential_family.py` | Six family classes plus the independent Bayes and attention calculations; C1 exercises seven configurations |
+| `repro/src/loglinear.py` | C2 iff construction and quadratic negative control |
+| `repro/src/bregman.py` | One-dimensional Legendre/Bregman identities and finite-difference Fisher support |
+| `repro/src/run_claims.py` | Deterministic evidence producer |
+| `repro/tests/` | Focused 26-test suite |
+| `outputs/` | Committed CSV and JSON evidence |
+| `docs/RECONSTRUCTION_NOTES.md` | Source-access and clean-room boundary |
+| `CLAIM_EVIDENCE.md` | Paper-claim-to-code-to-artifact ledger |
+| `SOURCE_MANIFEST.md` | Paper/source provenance, dependency and hash manifest |
+| `BRANCH_AUDIT.md` | Original/final branch and history record |
+| `CITATION.cff` | Citation metadata |
+| `verify_final.py` | Fail-closed release verifier |
 
-**Fisher geometry (support).** The likelihood-as-Bregman identity
-`⟨η_z,T⟩−A(η_z) = A*(T) − D_{A*}(T, μ_z)` holds to **1.8e-15** across 5
-families, with positive-definite Fisher metric `G(η)=∇²A(η)`.
+## Citation and thanks
 
-## Independent verification & controls
+Please cite the paper's ICML/OpenReview record and this independent audit when
+reusing the implementation or evidence. See [`CITATION.cff`](CITATION.cff) and
+[`SOURCE_MANIFEST.md`](SOURCE_MANIFEST.md).
 
-* Posterior compared to a **separate** direct-normalization Bayes computation.
-* Posterior means cross-checked against `E[μ_Z|x]`.
-* C2 both directions + a non-log-linear posterior shown unrepresentable.
-* Legendre duality `A*(μ)+A(η)=⟨η,μ⟩` and the Bregman identity verified.
-
-## Scope & cost
-
-| | This reproduction | Full replication |
-|---|---|---|
-| Scope | Both claims, 7 exponential families incl. 2-D statistic | same |
-| Hardware | 4 vCPU (CPU only) | any CPU |
-| Time | <1 s | — |
-| Cost | $0 | — |
-| Outcome | Both claims verified at machine precision | — |
+Thank you to Bodie Rubacher for the clear connection between softmax
+normalization, Bayes' rule, exponential-family duality, and Fisher geometry.
+The published abstract and claim framing provide a useful clean-room target for
+checking the exact finite identities while keeping the unreproduced parts of
+the paper visible.

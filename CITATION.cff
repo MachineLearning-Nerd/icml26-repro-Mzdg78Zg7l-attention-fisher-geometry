@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the paper and this independent finite-evidence audit when reusing the repository."
+title: "ICML 2026 Reproduction — Attention Implements the Fisher Geometry of Exponential Families"
+type: software
+version: "1.0.0"
+date-released: 2026-08-16
+repository-code: "https://github.com/MachineLearning-Nerd/icml26-attention-fisher-geometry"
+url: "https://github.com/MachineLearning-Nerd/icml26-attention-fisher-geometry"
+keywords:
+  - ICML 2026
+  - attention
+  - exponential families
+  - Fisher geometry
+  - reproducibility
+authors:
+  - family-names: Jinjala
+    given-names: Dinesh
+    affiliation: MachineLearning-Nerd
+preferred-citation:
+  type: conference-paper
+  title: "Attention Implements the Fisher Geometry of Exponential Families"
+  authors:
+    - family-names: Rubacher
+      given-names: Bodie
+  year: 2026
+  conference: "International Conference on Machine Learning"
+  url: "https://icml.cc/virtual/2026/poster/64496"
